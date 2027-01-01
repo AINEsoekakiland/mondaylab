@@ -144,6 +144,13 @@ section{padding:0 28px}
 .works-link .t{display:block;font-family:'Noto Serif JP',serif;font-size:19px;font-weight:300;letter-spacing:4px;color:rgba(226,232,240,0.88);margin-bottom:6px}
 .works-link .s{display:block;font-size:13px;letter-spacing:2px;color:rgba(150,168,188,0.5)}
 
+.game-link{max-width:340px;padding:18px 18px 22px}
+.game-link img{display:block;width:100%;height:auto;margin-bottom:18px;opacity:0.86;transition:opacity .4s}
+.game-link:hover img{opacity:1}
+.game-link .s{font-size:15px;letter-spacing:1px;color:rgba(190,205,218,0.75)}
+.hero-day{margin-top:30px;padding:10px 4px;font-size:15px;letter-spacing:2px;color:rgba(255,214,110,0.85);text-underline-offset:7px;text-decoration-color:rgba(255,214,110,0.35);animation:fadeUp 1.2s 0.8s ease both;position:relative;z-index:1}
+.hero-day:hover{text-decoration-color:currentColor}
+
 /* ── Footer ── */
 footer{padding:48px 28px 64px;text-align:center;border-top:1px solid rgba(139,167,191,0.08)}
 footer .studio{font-size:15px;letter-spacing:3px;color:rgba(122,143,160,0.45);margin-bottom:12px}
@@ -165,6 +172,7 @@ footer .copy{font-size:16px;color:rgba(122,143,160,0.3);letter-spacing:1px}
     <h1 class="hero-title">月曜をラクにする研究所</h1>
     <p class="hero-sub">眠れない夜に開いて、<br>そのまま寝落ちするためのアプリ。</p>
     <p class="hero-concept">─ 夜の脳疲労観測所 ─</p>
+    <a class="hero-day" href="./games/">昼間の方は、ゲームコーナーへ</a>
     <img class="hero-silhouette" src="./silhouette.png" alt="">
     <div class="scroll-note">observe quietly</div>
   </section>
@@ -214,12 +222,13 @@ footer .copy{font-size:16px;color:rgba(122,143,160,0.3);letter-spacing:1px}
   <div class="rule"></div>
 
   <section class="works fade-section">
-    <div class="section-label"><div class="line"></div><span>研究所の外で</span><div class="line"></div></div>
-    <p class="works-intro">月曜日が終わらないオフィスから<br>帰るための、ホラー脱出ゲームを作っています。</p>
-    <p class="works-caution">静かなホラーです。<br>怖いものが苦手な方は、ここで引き返してください。</p>
-    <a href="./owaranai/" class="works-link">
-      <span class="t">終わらない月曜日</span>
-      <span class="s">ホラー脱出ゲーム ／ 近日公開</span>
+    <div class="section-label"><div class="line"></div><span>昼の研究所</span><div class="line"></div></div>
+    <p class="works-intro">月曜日の昼間に開くための、<br>くだらないゲームを置いています。</p>
+    <p class="works-caution">こちらにはスコアがあります。<br>倒産もあります。眠る前にはおすすめしません。</p>
+    <a href="./games/" class="works-link game-link">
+      <img id="game-img" src="./games/shredder/card.webp" width="900" height="1000" alt="" loading="lazy">
+      <span class="t">ゲームコーナー</span>
+      <span class="s">新作：<span id="game-new">月曜日のシュレッダー係</span></span>
     </a>
   </section>
 
@@ -227,7 +236,7 @@ footer .copy{font-size:16px;color:rgba(122,143,160,0.3);letter-spacing:1px}
     <div class="studio">StudioAINE</div>
     <nav>
       <a href="https://play.google.com/store/apps/details?id=com.studioaine.mondaylab" target="_blank" rel="noopener">Google Play</a>
-      <a href="./owaranai/">終わらない月曜日</a>
+      <a href="./games/">ゲームコーナー</a>
       <a href="https://note.com/monday_reset" target="_blank" rel="noopener">note</a>
       <a href="https://note.com/monday_reset/message" target="_blank" rel="noopener">お問い合わせ</a>
       <a href="./privacy.html">プライバシーポリシー</a>
@@ -236,7 +245,11 @@ footer .copy{font-size:16px;color:rgba(122,143,160,0.3);letter-spacing:1px}
   </footer>
 </div>
 
+<script src="./games/games.js"></script>
 <script>
+/* いちばん新しいゲームを載せる。一覧は games/games.js */
+document.getElementById('game-new').textContent=GAMES[0].title;
+document.getElementById('game-img').src=`./games/${GAMES[0].id}/${GAMES[0].image}`;
 const d=document.getElementById('dust');
 for(let i=0;i<50;i++){
   const s=document.createElement('span');

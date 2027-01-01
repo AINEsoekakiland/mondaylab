@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#1b2a3c" />
+<meta name="description" content="会社に行きたくない月曜日、なぜかひたすらシュレッダーをかけるゲーム。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="月曜日のシュレッダー係" />
+<meta property="og:description" content="会社に行きたくない月曜日、なぜかひたすらシュレッダーをかけるゲーム。お札も、契約書も、切れます。" />
+<meta property="og:url" content="https://ainesoekakiland.github.io/mondaylab/games/shredder/" />
+<meta property="og:image" content="https://ainesoekakiland.github.io/mondaylab/games/shredder/ogp.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://ainesoekakiland.github.io/mondaylab/games/shredder/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%231b2a3c' stroke-width='2' d='M8 2h16v13H8z'/%3E%3Cpath fill='%231b2a3c' d='M2 13h28v8H2z'/%3E%3Cpath stroke='%23ffc933' stroke-width='3' d='M8 23v7M13 23v8M18 23v6M23 23v8'/%3E%3C/svg%3E" />
+<title>月曜日のシュレッダー係</title>
+  <script type="module" crossorigin src="./assets/index-CH8rMrwq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vynvXnU1.css">
+</head>
+<body>
+<div id="backdrop"></div>
+<div id="game"></div>
+<p id="rotate">スマートフォンは<br>縦向きが遊びやすいです</p>
+<div id="stage">
+  <div id="hud" hidden>
+    <p class="brand">月曜日のシュレッダー係</p>
+    <div class="plate left"><div class="wallet"><small>所持金</small><b>¥0</b></div><div class="count"><small>処理</small><span><b>0</b>枚</span></div></div>
+    <div class="plate time"><small>終業まで</small><b>60</b></div>
+    <div class="plate right"><div class="net"><small>収支</small><b>¥0</b></div><div class="combo"><small>連続</small><span><b>0</b>枚</span></div></div>
+    <div class="controls">
+      <div class="key shred" aria-hidden="true"><b>細断する</b><small>画面のどこでも長押し</small></div>
+      <button class="key keep" type="button"><b>保管する →</b><small>紙を右へスワイプでもOK</small></button>
+    </div>
+  </div>
+  <div id="title" class="overlay">
+    <canvas class="logo" role="img" aria-label="月曜日のシュレッダー係"></canvas>
+    <div class="loading"><i></i></div>
+    <div class="menu" hidden>
+      <button type="button" class="main" data-title="start">出勤する</button>
+      <button type="button" class="sub" data-title="shop">備品カタログ</button>
+      <ul><li><b>長押し</b>で書類を細断</li><li>お札や重要書類は<b>右へスワイプ</b>して保管</li></ul>
+      <a class="corner" href="https://ainesoekakiland.github.io/mondaylab/games/">ほかのバカゲーを見る</a>
+    </div>
+  </div>
+  <div id="result" class="overlay" hidden></div>
+  <div id="shop" class="overlay" hidden></div>
+  <button id="mute" type="button" aria-pressed="false">音 ON</button>
+</div>
+</body>
+</html>
